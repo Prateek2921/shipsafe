@@ -8,7 +8,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FIXTURES = os.path.join(HERE, "fixtures")
-RUNNER = os.path.join(ROOT, "run_checks.py")
+RUNNER = os.path.join(ROOT, "shipsafe.py")
 FLAGS = {"--old", "--new", "--path", "--value"}
 
 CASES = [

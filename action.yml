@@ -1,5 +1,5 @@
-name: "Release Safety Check"
-description: "Run one read-only release safety check on a file, spec pair or expression."
+name: "ShipSafe Check"
+description: "Run one read-only ShipSafe check on a file, spec pair or expression."
 author: "Prateek"
 branding:
   icon: "shield"
@@ -26,7 +26,7 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Run release safety check
+    - name: Run ShipSafe check
       shell: bash
       env:
         INPUT_CHECK: ${{ inputs.check }}
@@ -43,4 +43,4 @@ runs:
         [ -n "${INPUT_OLD:-}" ] && ARGS+=(--old "$INPUT_OLD")
         [ -n "${INPUT_NEW:-}" ] && ARGS+=(--new "$INPUT_NEW")
         [ -n "${INPUT_VALUE:-}" ] && ARGS+=(--value "$INPUT_VALUE")
-        "$PY" "$GITHUB_ACTION_PATH/run_checks.py" "${ARGS[@]}"
+        "$PY" "$GITHUB_ACTION_PATH/shipsafe.py" "${ARGS[@]}"

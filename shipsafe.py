@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Release Safety - one CLI for eleven read-only release checks.
+"""ShipSafe - one CLI for eleven read-only release checks.
 
 Usage:
-  python run_checks.py --list
-  python run_checks.py --check openapi --old old.json --new new.json
-  python run_checks.py --check dockerfile --path Dockerfile
-  python run_checks.py --check sql --path migrations/0042.sql
-  python run_checks.py --check cron --value "0 3 * * *"
+  python shipsafe.py --list
+  python shipsafe.py --check openapi --old old.json --new new.json
+  python shipsafe.py --check dockerfile --path Dockerfile
+  python shipsafe.py --check sql --path migrations/0042.sql
+  python shipsafe.py --check cron --value "0 3 * * *"
 
 Exit codes: 0 pass, 1 finding, 2 the check could not run.
 """
@@ -54,14 +54,14 @@ def build_command(name, args):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Run one of eleven read-only release safety checks.")
+        description="Run one of eleven read-only ShipSafe checks.")
     parser.add_argument("--check", choices=sorted(CHECKS))
     parser.add_argument("--path", help="file to inspect")
     parser.add_argument("--value", help="raw value (cron expression or regex)")
     parser.add_argument("--old", help="old OpenAPI spec")
     parser.add_argument("--new", help="new OpenAPI spec")
     parser.add_argument("--list", action="store_true", help="list checks and exit")
-    parser.add_argument("--version", action="version", version="release-safety 1.0.0")
+    parser.add_argument("--version", action="version", version="shipsafe 1.0.0")
     args = parser.parse_args()
 
     if args.list or not args.check:
