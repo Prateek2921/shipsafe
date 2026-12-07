@@ -1,0 +1,36 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.main",
+      "type": "aws_db_instance",
+      "change": {
+        "actions": ["delete", "create"],
+        "before": { "storage_encrypted": true, "deletion_protection": true },
+        "after": { "storage_encrypted": false, "deletion_protection": false }
+      }
+    },
+    {
+      "address": "aws_security_group.web",
+      "type": "aws_security_group",
+      "change": {
+        "actions": ["update"],
+        "before": {},
+        "after": {
+          "ingress": [
+            { "from_port": 22, "to_port": 22, "cidr_blocks": ["0.0.0.0/0"] }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.assets",
+      "type": "aws_s3_bucket",
+      "change": {
+        "actions": ["update"],
+        "before": { "acl": "private" },
+        "after": { "acl": "public-read" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+2026-01-01T10:00:00Z ERROR database timeout after 30ms request=abc
+2026-01-01T10:00:01Z ERROR database timeout after 45ms request=def
+2026-01-01T10:00:02Z WARN cache miss for user 42
+2026-01-01T10:00:03Z INFO started

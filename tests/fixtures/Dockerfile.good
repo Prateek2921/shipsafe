@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+RUN useradd --create-home --uid 1001 app
+USER app
+HEALTHCHECK --interval=30s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+CMD ["python", "-m", "http.server", "8000"]

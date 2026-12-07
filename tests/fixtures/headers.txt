@@ -1,0 +1,4 @@
+HTTP/1.1 200 OK
+Server: nginx/1.25.3
+X-Powered-By: Express
+Set-Cookie: session=abc123; Path=/
